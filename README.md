@@ -31,7 +31,7 @@ Or: add to `nuxt.config.ts`:
 ```js
 modules: ['nuxt-contentstack'],
 
-contentstack: {
+'nuxt-contentstack': {
   debug: true,
   deliverySdkOptions: {
     apiKey: 'blt0000000000000021',
