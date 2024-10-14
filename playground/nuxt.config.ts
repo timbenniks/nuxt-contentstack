@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   'nuxt-contentstack': {
     debug: true,
     deliverySdkOptions: {
-      apiKey: 'blt0000000000000021',
+      apiKey: 'blt0000000000000003',
       deliveryToken: 'REDACTED_CONTENTSTACK_TOKEN',
       region: Region.EU,
       environment: 'preview',
@@ -22,6 +22,10 @@ export default defineNuxtConfig({
       editButton: {
         enable: true,
       },
+    },
+    personalizeSdkOptions: {
+      enable: true,
+      projectUid: 'REDACTED_PERSONALIZE_PROJECT_UID',
     },
   },
 })
