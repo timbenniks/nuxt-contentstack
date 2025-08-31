@@ -1,17 +1,15 @@
-import { Region } from '@contentstack/delivery-sdk'
-
 export default defineNuxtConfig({
   'modules': ['../src/module'],
   'devtools': { enabled: false },
-  'compatibilityDate': '2024-11-13',
+  compatibilityDate: '2025-08-31',
 
   'nuxt-contentstack': {
     debug: true,
     deliverySdkOptions: {
-      apiKey: 'blt0000000000000024',
+      apiKey: 'blt0000000000000002',
       deliveryToken: 'REDACTED_CONTENTSTACK_TOKEN',
-      region: Region.EU,
-      environment: 'preview',
+      region: 'eu',
+      environment: 'development',
       live_preview: {
         preview_token: 'REDACTED_CONTENTSTACK_TOKEN',
         enable: true,
@@ -25,8 +23,8 @@ export default defineNuxtConfig({
       },
     },
     personalizeSdkOptions: {
-      enable: true,
-      projectUid: 'REDACTED_PERSONALIZE_PROJECT_UID',
+      enable: false,
+      projectUid: '',
     },
   },
 })
