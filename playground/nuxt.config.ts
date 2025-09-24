@@ -1,30 +1,35 @@
 export default defineNuxtConfig({
   'compatibilityDate': '2025-08-31',
-  'devtools': { enabled: false },
+  'devtools': { enabled: true },
   'modules': ['../src/module'],
 
   'nuxt-contentstack': {
-    debug: true,
-    deliverySdkOptions: {
-      apiKey: 'blt0000000000000002',
-      deliveryToken: 'REDACTED_CONTENTSTACK_TOKEN',
-      region: 'eu',
-      environment: 'development',
-      live_preview: {
-        preview_token: 'REDACTED_CONTENTSTACK_TOKEN',
-        enable: true,
-      },
-    },
-    livePreviewSdkOptions: {
+    // Required core settings
+    apiKey: 'blt0000000000000021',
+    deliveryToken: 'REDACTED_CONTENTSTACK_TOKEN',
+    environment: 'preview',
+    region: 'eu',
+
+    // Optional core settings
+    branch: 'main',
+    locale: 'en-us',
+
+    // Live Preview settings (simplified)
+    livePreview: {
+      enable: true,
+      previewToken: 'REDACTED_CONTENTSTACK_TOKEN',
       editableTags: true,
-      mode: 'builder',
-      editButton: {
-        enable: true,
-      },
+      editButton: true,
+      mode: 'builder'
     },
-    personalizeSdkOptions: {
+
+    // Personalization settings (simplified)
+    personalization: {
       enable: false,
-      projectUid: '',
+      // projectUid: 'your-project-uid'
     },
+
+    // General settings
+    debug: true
   },
 })
