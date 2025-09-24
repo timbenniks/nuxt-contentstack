@@ -5,9 +5,9 @@ export default defineNuxtConfig({
 
   'nuxt-contentstack': {
     // Required core settings
-    apiKey: 'blt0000000000000021',
-    deliveryToken: 'REDACTED_CONTENTSTACK_TOKEN',
-    environment: 'preview',
+    apiKey: process.env.NUXT_CONTENTSTACK_API_KEY as string,
+    deliveryToken: process.env.NUXT_CONTENTSTACK_DELIVERY_TOKEN as string,
+    environment: process.env.NUXT_CONTENTSTACK_ENVIRONMENT as string,
     region: 'eu',
 
     // Optional core settings
@@ -16,8 +16,8 @@ export default defineNuxtConfig({
 
     // Live Preview settings (simplified)
     livePreview: {
-      enable: true,
-      previewToken: 'REDACTED_CONTENTSTACK_TOKEN',
+      enable: process.env.NUXT_CONTENTSTACK_PREVIEW === 'true',
+      previewToken: process.env.NUXT_CONTENTSTACK_PREVIEW_TOKEN as string,
       editableTags: true,
       editButton: true,
       mode: 'builder'
